@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Guard - Stop Claude Code from deleting your work</title>
-<meta name="description" content="Zero-dependency PreToolUse guard, pre-edit snapshots, one-command restore and Stop-gate verification for Claude Code on Windows, macOS and Linux. Free MIT Lite, Pro from $6.">
+<title>DSHWake Guard - Safety Hooks &amp; Rollback for Claude Code</title>
+<meta name="description" content="DSHWake Guard: zero-dependency PreToolUse guard, pre-edit snapshots, one-command restore and Stop-gate verification for Claude Code on Windows, macOS and Linux. Free MIT Lite, Pro from $6.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Claude Guard - Stop Claude Code from deleting your work">
-<meta property="og:description" content="PreToolUse guard, pre-edit snapshots, one-command restore and Stop-gate verification for Claude Code. Free MIT Lite, Pro from $6.">
+<meta property="og:title" content="DSHWake Guard - Safety Hooks &amp; Rollback for Claude Code">
+<meta property="og:description" content="DSHWake Guard: PreToolUse guard, pre-edit snapshots, one-command restore and Stop-gate verification for Claude Code. Free MIT Lite, Pro from $6.">
 <meta property="og:url" content="https://guard.dshwake.ltd/">
 <meta property="og:image" content="https://guard.dshwake.ltd/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Claude Guard - Stop Claude Code from deleting your work">
+<meta name="twitter:title" content="DSHWake Guard - Safety Hooks &amp; Rollback for Claude Code">
 <meta name="twitter:image" content="https://guard.dshwake.ltd/og-image.png">
 <style>
   :root{
@@ -110,7 +110,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#top">claude<span>-guard</span></a>
+      <a class="brand" href="#top">dshwake<span>-guard</span></a>
       <div class="links">
         <a href="#how">How it works</a>
         <a href="#compare">Lite vs Pro</a>
@@ -118,7 +118,6 @@
         <a href="#faq">FAQ</a>
         <a href="#scope">Scope</a>
       </div>
-      <!-- TODO before launch: replace the href below with the Creem Short Link for this channel -->
       <a class="btn primary small" data-creem-link href="#pricing" data-umami-event="nav-get-pro">Get Pro</a>
     </nav>
   </div>
@@ -129,7 +128,7 @@
 
     <section class="hero" style="border-top:none">
       <div>
-        <p class="kicker">Claude Code hooks - Python 3.9+ - zero dependencies</p>
+        <p class="kicker">Independent safety hooks for Claude Code - Python 3.9+ - zero dependencies</p>
         <h1>Stop Claude Code from <em>deleting your work</em>.</h1>
         <p class="sub">A deterministic <span class="mono">PreToolUse</span> guard for shell and write tools, automatic pre-edit snapshots with one-command restore, and a native <span class="mono">Stop</span> gate that will not let a session finish on failing tests. Native Windows, macOS and Linux - no Node, no WSL.</p>
         <div class="cta">
@@ -145,15 +144,15 @@
 {"action": "apply", "mode": "block", "backup": ".claude/settings.json.bak-..."}
 
 <span class="c-dim"># Claude tries: git reset --hard HEAD~1</span>
-<span class="c-bad">[claude-guard BLOCKED]</span> [git-reset-hard] Hard reset discards
+<span class="c-bad">[dshwake-guard BLOCKED]</span> [git-reset-hard] Hard reset discards
 uncommitted work. Use git stash push first.
 
 <span class="c-dim"># Claude tries: Write .claude/settings.json</span>
-<span class="c-bad">[claude-guard BLOCKED]</span> [protected-path-overwrite]
+<span class="c-bad">[dshwake-guard BLOCKED]</span> [protected-path-overwrite]
 Write/Edit target is a protected guard/config path.
 
 <span class="c-dim"># Valid but destructive command: target snapshotted first</span>
-<span class="c-ok">[claude-guard]</span> snapshot -&gt; .agent-guard-backups/&lt;bucket&gt;/app.py.&lt;ts&gt;.bak
+<span class="c-ok">[dshwake-guard]</span> snapshot -&gt; .agent-guard-backups/&lt;bucket&gt;/app.py.&lt;ts&gt;.bak
 <span class="c-dim">$ python scripts/restore.py app.py --apply</span>
 {"restored": "app.py", "pre_restore_backup": ".pre-restore"}
 
@@ -189,7 +188,7 @@ Write/Edit target is a protected guard/config path.
       <p class="lead">Lite is a complete, useful, MIT-licensed guard - not a crippled demo. Pro adds the undo and verification layer for sessions you are not watching.</p>
       <div class="table-wrap">
       <table>
-        <thead><tr><th style="width:46%">Capability</th><th>Claude Guard Lite (MIT)</th><th>Claude Guard Pro</th></tr></thead>
+        <thead><tr><th style="width:46%">Capability</th><th>DSHWake Guard Lite (MIT)</th><th>DSHWake Guard Pro</th></tr></thead>
         <tbody>
           <tr><td>Bash / PowerShell command guard (warn / block)</td><td class="y">Yes</td><td class="y">Yes</td></tr>
           <tr><td>Write / Edit protected-path overwrite block</td><td class="y">Yes</td><td class="y">Yes</td></tr>
@@ -212,7 +211,7 @@ Write/Edit target is a protected guard/config path.
       <p class="lead">One paid SKU. The free edition stays free and stays complete.</p>
       <div class="price">
         <div class="plan">
-          <p class="pname">Claude Guard Lite</p>
+          <p class="pname">DSHWake Guard Lite</p>
           <div class="amt">$0</div>
           <p class="sub2">MIT - public GitHub repository</p>
           <ul>
@@ -228,7 +227,7 @@ Write/Edit target is a protected guard/config path.
           <a class="btn ghost" data-github-link href="https://github.com/Illenom-Elo/claude-guard-lite" data-umami-event="pricing-get-lite">View on GitHub</a>
         </div>
         <div class="plan featured">
-          <p class="pname">Claude Guard Pro</p>
+          <p class="pname">DSHWake Guard Pro</p>
           <div class="amt">$6 <small><s>$7</s> launch price</small></div>
           <p class="sub2">Single-seat commercial license - ZIP download</p>
           <ul>
@@ -241,7 +240,6 @@ Write/Edit target is a protected guard/config path.
             <li>Perpetual single-seat license</li>
           </ul>
           <div class="spacer"></div>
-          <!-- TODO before launch: replace with Creem checkout / Short Link URL -->
           <a class="btn primary" data-creem-link href="#pricing" data-umami-event="pricing-get-pro">Buy Pro - $6</a>
           <p class="note" style="margin-top:10px">Instant ZIP download after checkout. 14-day refund, no questions asked.</p>
         </div>
@@ -275,19 +273,19 @@ Write/Edit target is a protected guard/config path.
       <div class="legal">
         <h3 id="privacy">Privacy Policy</h3>
         <p>Effective date: December 20, 2026.</p>
-        <p>Claude Guard is a downloadable software product. We do not operate user accounts on this site and we do not collect personal information through this site.</p>
+        <p>DSHWake Guard is a downloadable software product. We do not operate user accounts on this site and we do not collect personal information through this site.</p>
         <ul>
           <li><b>Purchases:</b> checkout is handled by our merchant of record, Creem. Billing details, tax information and payment data are provided directly to Creem and are governed by Creem's privacy policy. We receive order metadata such as email address, product, amount and country so we can deliver the download link and handle refunds.</li>
           <li><b>Email:</b> if you contact <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a>, we use your message and address only to answer you.</li>
           <li><b>Analytics:</b> this page uses a cookieless, privacy-friendly analytics script that records page views and button clicks in aggregate. No cross-site tracking, no advertising identifiers, no cookies.</li>
-          <li><b>Software:</b> Claude Guard runs locally on your machine. It does not send your code, commands or ledger files anywhere. The software contains no telemetry.</li>
+          <li><b>Software:</b> DSHWake Guard runs locally on your machine. It does not send your code, commands or ledger files anywhere. The software contains no telemetry.</li>
           <li><b>Retention and rights:</b> order records are kept as required for tax and accounting. You may request access, correction or deletion of your email records by writing to <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a>.</li>
         </ul>
 
         <h3 id="terms">Terms of Service</h3>
         <p>Effective date: December 20, 2026.</p>
         <ul>
-          <li><b>Product:</b> Claude Guard Pro is a software package delivered as a ZIP download. Claude Guard Lite is distributed separately under the MIT License.</li>
+          <li><b>Product:</b> DSHWake Guard Pro is a software package delivered as a ZIP download. DSHWake Guard Lite is distributed separately under the MIT License.</li>
           <li><b>License:</b> Pro is licensed, not sold, under the Single-Seat Commercial License included in the download: one individual may use it on any number of machines for personal and commercial projects and may modify it for internal use; redistribution, resale, sublicensing or public publication of the source is not permitted. Lite is governed by the MIT License.</li>
           <li><b>Acceptable use:</b> you may not use the product to attack systems you do not own or are not authorized to test, or remove license notices and resell the package.</li>
           <li><b>No warranty:</b> the software is provided "as is", without warranty of any kind. The guard uses pattern matching and cannot guarantee that every destructive command is intercepted; see the Scope section on this page.</li>
@@ -296,7 +294,7 @@ Write/Edit target is a protected guard/config path.
         </ul>
 
         <h3 id="refund">Refund Policy</h3>
-        <p>If Claude Guard Pro does not work for you, email <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a> within 14 days of purchase from the address you paid with, and we will refund the full amount. No reason required. Refunds are issued through Creem to the original payment method; processing time depends on your bank.</p>
+        <p>If DSHWake Guard Pro does not work for you, email <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a> within 14 days of purchase from the address you paid with, and we will refund the full amount. No reason required. Refunds are issued through Creem to the original payment method; processing time depends on your bank.</p>
       </div>
     </section>
   </div>
@@ -304,7 +302,10 @@ Write/Edit target is a protected guard/config path.
 
 <footer>
   <div class="wrap row">
-    <div>Claude Guard &copy; 2026 - <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a></div>
+    <div>
+      <div>DSHWake Guard &copy; 2026 - <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a></div>
+      <div style="margin-top:6px">DSHWake Guard is an independent utility by DSHWake and is not affiliated with or endorsed by Anthropic. Claude Code is a trademark of Anthropic, PBC.</div>
+    </div>
     <div><a href="#privacy">Privacy</a> &nbsp; <a href="#terms">Terms</a> &nbsp; <a href="#refund">Refunds</a> &nbsp; <a href="#scope">Scope</a></div>
   </div>
 </footer>
