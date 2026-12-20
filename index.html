@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Guard - Stop Claude Code from deleting your work</title>
+<meta name="description" content="Zero-dependency PreToolUse guard, pre-edit snapshots, one-command restore and Stop-gate verification for Claude Code on Windows, macOS and Linux. Free MIT Lite, Pro from $6.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Guard - Stop Claude Code from deleting your work">
+<meta property="og:description" content="PreToolUse guard, pre-edit snapshots, one-command restore and Stop-gate verification for Claude Code. Free MIT Lite, Pro from $6.">
+<meta property="og:url" content="https://guard.dshwake.ltd/">
+<meta property="og:image" content="https://guard.dshwake.ltd/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Guard - Stop Claude Code from deleting your work">
+<meta name="twitter:image" content="https://guard.dshwake.ltd/og-image.png">
+<style>
+  :root{
+    --bg:#0b0f0e; --panel:#111715; --panel2:#0e1412; --line:#1f2a26;
+    --txt:#e6efe9; --muted:#93a39a; --accent:#35d07f; --accent2:#f0b429; --danger:#ff6b5e;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,14,.92);backdrop-filter:blur(8px);z-index:10}
+  nav{display:flex;align-items:center;gap:22px;height:60px}
+  .brand{font-family:var(--mono);font-weight:700;letter-spacing:.2px;color:var(--accent);text-decoration:none;font-size:16px}
+  .brand span{color:var(--txt)}
+  nav .links{display:flex;gap:18px;margin-left:auto;font-size:14px}
+  nav .links a{color:var(--muted);text-decoration:none}
+  nav .links a:hover{color:var(--txt)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);transition:.15s}
+  .btn.primary{background:var(--accent);color:#04130b;border-color:var(--accent)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--txt)}
+  .btn.ghost:hover{border-color:#3a4d45}
+  .btn.small{padding:8px 13px;font-size:13px}
+  .hero{padding:72px 0 44px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .kicker{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--muted);font-size:17px;max-width:56ch;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .note{font-size:13px;color:var(--muted);margin:0}
+  .note b{color:var(--txt);font-weight:600}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:12.6px;line-height:1.55}
+  .term .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:#0d1211}
+  .term .dot{width:10px;height:10px;border-radius:50%;background:#2a3833}
+  .term .dot.r{background:#3d2b28}.term .dot.y{background:#3d3728}.term .dot.g{background:#233a2e}
+  .term pre{margin:0;padding:16px 16px 18px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+  .c-dim{color:#6f8178}.c-ok{color:var(--accent)}.c-warn{color:var(--accent2)}.c-bad{color:var(--danger)}.c-p{color:#7cc4ff}
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin:0 0 28px;max-width:70ch}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card .tag{display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--accent);border:1px solid #24483a;border-radius:999px;padding:2px 9px;margin-bottom:12px}
+  .card .tag.pro{color:var(--accent2);border-color:#4a3d1f}
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  table{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;color:var(--muted);font-weight:600;background:#0d1211}
+  tr:last-child td{border-bottom:none}
+  td.y{color:var(--accent);font-weight:600}
+  td.n{color:#5f6f67}
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+  .plan.featured{border-color:#2c5a45;background:linear-gradient(180deg,#101b16, #0f1513)}
+  .plan .pname{font-size:15px;font-weight:700;margin:0 0 4px}
+  .plan .amt{font-size:38px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+  .plan .amt small{font-size:15px;color:var(--muted);font-weight:500}
+  .plan .sub2{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .plan ul{margin:0 0 22px;padding:0;list-style:none;font-size:14.5px}
+  .plan li{padding:6px 0 6px 24px;position:relative;color:#cfdad3}
+  .plan li:before{content:"+";position:absolute;left:4px;color:var(--accent);font-family:var(--mono);font-weight:700}
+  .plan li.no{color:#71817a}
+  .plan li.no:before{content:"-";color:#5f6f67}
+  .plan .spacer{flex:1}
+  .legal{font-size:14px;color:#b9c7c0}
+  .legal h3{font-size:16px;margin:26px 0 6px;color:var(--txt)}
+  .legal p{margin:6px 0}
+  .legal ul{margin:6px 0 6px 18px;padding:0}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:600;font-size:15px}
+  details p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}
+  footer .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+  footer a{color:var(--muted)}
+  .mono{font-family:var(--mono)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:48px}
+    h1{font-size:34px}
+    .grid3,.price{grid-template-columns:1fr}
+    nav .links{display:none}
+    table{font-size:13px}
+    .term{font-size:11.6px}
+    .wrap{padding:0 16px}
+    h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">claude<span>-guard</span></a>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#compare">Lite vs Pro</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#scope">Scope</a>
+      </div>
+      <!-- TODO before launch: replace the href below with the Creem Short Link for this channel -->
+      <a class="btn primary small" data-creem-link href="#pricing" data-umami-event="nav-get-pro">Get Pro</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero" style="border-top:none">
+      <div>
+        <p class="kicker">Claude Code hooks - Python 3.9+ - zero dependencies</p>
+        <h1>Stop Claude Code from <em>deleting your work</em>.</h1>
+        <p class="sub">A deterministic <span class="mono">PreToolUse</span> guard for shell and write tools, automatic pre-edit snapshots with one-command restore, and a native <span class="mono">Stop</span> gate that will not let a session finish on failing tests. Native Windows, macOS and Linux - no Node, no WSL.</p>
+        <div class="cta">
+          <a class="btn ghost" data-github-link href="https://github.com/Illenom-Elo/claude-guard-lite" data-umami-event="hero-get-lite">Get Lite (MIT, free)</a>
+          <a class="btn primary" data-creem-link href="#pricing" data-umami-event="hero-get-pro">Get Pro - Launch $6</a>
+        </div>
+        <p class="note"><b>Launch price $6</b> (regular $7). No countdowns, no "only N left". Single-seat commercial license. 14-day no-questions refund.</p>
+      </div>
+
+      <div class="term" aria-label="Example session output">
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+<pre><span class="c-dim">$ python scripts/install_hooks.py --project-dir . --mode block --apply</span>
+{"action": "apply", "mode": "block", "backup": ".claude/settings.json.bak-..."}
+
+<span class="c-dim"># Claude tries: git reset --hard HEAD~1</span>
+<span class="c-bad">[claude-guard BLOCKED]</span> [git-reset-hard] Hard reset discards
+uncommitted work. Use git stash push first.
+
+<span class="c-dim"># Claude tries: Write .claude/settings.json</span>
+<span class="c-bad">[claude-guard BLOCKED]</span> [protected-path-overwrite]
+Write/Edit target is a protected guard/config path.
+
+<span class="c-dim"># Valid but destructive command: target snapshotted first</span>
+<span class="c-ok">[claude-guard]</span> snapshot -&gt; .agent-guard-backups/&lt;bucket&gt;/app.py.&lt;ts&gt;.bak
+<span class="c-dim">$ python scripts/restore.py app.py --apply</span>
+{"restored": "app.py", "pre_restore_backup": ".pre-restore"}
+
+<span class="c-dim"># Stop gate: tests fail, so the turn cannot finish quietly</span>
+{"decision": "block", "reason": "FAIL (rc=1): 3 failed, 17 passed."}</pre>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Three layers, one installer</h2>
+      <p class="lead">Prompt rules in <span class="mono">CLAUDE.md</span> are suggestions. Hooks are code that runs before the tool call and before the turn ends. Everything below ships as plain Python standard-library scripts that read Claude Code's native hook JSON.</p>
+      <div class="grid3">
+        <div class="card">
+          <span class="tag">Lite + Pro</span>
+          <h3>1. Guard before the command</h3>
+          <p><span class="mono">PreToolUse</span> on <span class="mono">Bash|PowerShell</span> and <span class="mono">Write|Edit|MultiEdit|NotebookEdit</span>. Flags catastrophic deletes, history rewrites, wildcard staging, and any write into protected configs or the guard scripts themselves. Warn mode by default; one flag to strict <span class="mono">exit 2</span> deny.</p>
+        </div>
+        <div class="card">
+          <span class="tag pro">Pro</span>
+          <h3>2. Snapshot before the damage</h3>
+          <p>Per-file snapshots before edits and before mutating shell commands, including <span class="mono">.env</span>, <span class="mono">.claude/settings.json</span> and dirty tracked files. <span class="mono">restore.py</span> puts a file back atomically and keeps a pre-restore safety copy. Every allow / warn / deny decision lands in a JSONL ledger you can audit.</p>
+        </div>
+        <div class="card">
+          <span class="tag pro">Pro</span>
+          <h3>3. Verify before the turn ends</h3>
+          <p>Native <span class="mono">Stop</span> / <span class="mono">SubagentStop</span> gate runs your <span class="mono">verify_command</span> and returns tri-state PASS / FAIL / UNKNOWN. Pure Q&amp;A turns stay silent. A stall circuit breaker plus a hard per-session block cap hand control back to you instead of looping.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Lite vs Pro</h2>
+      <p class="lead">Lite is a complete, useful, MIT-licensed guard - not a crippled demo. Pro adds the undo and verification layer for sessions you are not watching.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:46%">Capability</th><th>Claude Guard Lite (MIT)</th><th>Claude Guard Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Bash / PowerShell command guard (warn / block)</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><td>Write / Edit protected-path overwrite block</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><td>BOM / GBK-safe stdin decoding on Windows</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><td>Lossless <span class="mono">.claude/settings.json</span> installer, backup and uninstall</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><td>Pre-edit and pre-shell per-file snapshots</td><td class="n">-</td><td class="y">Yes</td></tr>
+          <tr><td>One-command atomic restore with pre-restore safety copy</td><td class="n">-</td><td class="y">Yes</td></tr>
+          <tr><td>Decision ledger <span class="mono">.agent-guard/decisions.jsonl</span> and health auditor</td><td class="n">-</td><td class="y">Yes</td></tr>
+          <tr><td>Native Stop / SubagentStop verification gate (PASS / FAIL / UNKNOWN)</td><td class="n">-</td><td class="y">Yes</td></tr>
+          <tr><td>Windows <span class="mono">npm test</span> (.cmd shim) and shell-operator support</td><td class="n">-</td><td class="y">Yes</td></tr>
+          <tr><td>Unified installer <span class="mono">--with-stop-gate --verify-cmd "..."</span></td><td class="n">-</td><td class="y">Yes</td></tr>
+          <tr><td>License</td><td>MIT (open source)</td><td>Single-seat commercial</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Pricing</h2>
+      <p class="lead">One paid SKU. The free edition stays free and stays complete.</p>
+      <div class="price">
+        <div class="plan">
+          <p class="pname">Claude Guard Lite</p>
+          <div class="amt">$0</div>
+          <p class="sub2">MIT - public GitHub repository</p>
+          <ul>
+            <li>Shell + write-tool guard</li>
+            <li>Protected config self-defense</li>
+            <li>Lossless installer and uninstaller</li>
+            <li>Full source, tests, issues welcome</li>
+            <li class="no">Snapshots and restore</li>
+            <li class="no">Ledger and auditor</li>
+            <li class="no">Stop-gate verification</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn ghost" data-github-link href="https://github.com/Illenom-Elo/claude-guard-lite" data-umami-event="pricing-get-lite">View on GitHub</a>
+        </div>
+        <div class="plan featured">
+          <p class="pname">Claude Guard Pro</p>
+          <div class="amt">$6 <small><s>$7</s> launch price</small></div>
+          <p class="sub2">Single-seat commercial license - ZIP download</p>
+          <ul>
+            <li>Everything in Lite</li>
+            <li>Pre-edit and pre-shell snapshots</li>
+            <li><span class="mono">restore.py</span> atomic rollback</li>
+            <li>JSONL decision ledger + auditor</li>
+            <li>Stop / SubagentStop verification gate</li>
+            <li>Unified one-command installer</li>
+            <li>Perpetual single-seat license</li>
+          </ul>
+          <div class="spacer"></div>
+          <!-- TODO before launch: replace with Creem checkout / Short Link URL -->
+          <a class="btn primary" data-creem-link href="#pricing" data-umami-event="pricing-get-pro">Buy Pro - $6</a>
+          <p class="note" style="margin-top:10px">Instant ZIP download after checkout. 14-day refund, no questions asked.</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px">Prices in USD. Payment is processed by Creem (merchant of record); applicable taxes are handled at checkout.</p>
+    </section>
+
+    <section id="scope">
+      <h2>What it is - and what it is not</h2>
+      <p class="lead">Hooks are a seatbelt, not an OS sandbox. We would rather tell you the limits up front than have you find them after a refund.</p>
+      <div class="grid3">
+        <div class="card"><h3>Regex, not a parser</h3><p>The guard matches command text against rules. Obfuscated or constructed commands - encoded script blocks, variable indirection, colon-attached parameters, interpreter one-liners, batch wrappers, 8.3 short names - can evade matching. It catches accidents from cooperative agents, not an adversary running as your OS user.</p></div>
+        <div class="card"><h3>File snapshots, not a Git object store</h3><p>Snapshots are per-file copies of deterministically parsed paths (protected configs, dirty tracked files, explicit targets of mutating commands). Files touched by arbitrary scripts (<span class="mono">npm run</span>, <span class="mono">python build.py</span>) are not statically predictable and are not snapshotted.</p></div>
+        <div class="card"><h3>Same-user permissions</h3><p>Claude Code runs as you, so anything you can change, the agent's user can change too. For hard enforcement, combine hooks with OS isolation (VM, container, separate user) and Claude Code's managed settings.</p></div>
+      </div>
+      <p class="note" style="margin-top:18px">Supported runtime: Claude Code CLI on Windows, macOS and Linux with Python 3.9+. Cursor and other hosts are not supported.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Does it work on native Windows without WSL or Node?</summary><p>Yes. Everything is Python standard library. The installer registers <span class="mono">Bash|PowerShell</span>, snapshots PowerShell write cmdlets such as <span class="mono">Set-Content</span> and <span class="mono">Out-File</span>, and decodes hook stdin as UTF-8 with BOM as well as GBK / cp936 payloads.</p></details>
+      <details><summary>Why not just use <span class="mono">/rewind</span>?</summary><p><span class="mono">/rewind</span> tracks edits made through Claude's own edit tools. Files rewritten by a shell command are not covered. Pro snapshots protected configs and parsed shell targets before the command runs, and <span class="mono">restore.py</span> brings them back.</p></details>
+      <details><summary>Will the Stop gate block normal questions?</summary><p>No. <span class="mono">skip_when_git_clean</span> is on by default: when the worktree has no real changes outside the hook's own state folders, the gate returns immediately. Note that if the agent commits its changes before stopping, the worktree looks clean - set <span class="mono">skip_when_git_clean: false</span> if you want verification on every stop.</p></details>
+      <details><summary>What is the license?</summary><p>Lite is MIT. Pro is a single-seat commercial license: one developer, unlimited personal and commercial projects, internal modifications allowed, redistribution or public publishing of the source not allowed.</p></details>
+      <details><summary>Refunds?</summary><p>14 days from purchase, no questions asked. Email <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a> from the address you paid with and we refund in full.</p></details>
+      <details><summary>Which Python versions are supported?</summary><p>Python 3.9 and newer. No third-party packages. Developed and tested on Windows 11; macOS and Linux use the same standard-library APIs.</p></details>
+    </section>
+
+    <section id="legal">
+      <h2>Policies</h2>
+      <div class="legal">
+        <h3 id="privacy">Privacy Policy</h3>
+        <p>Effective date: December 20, 2026.</p>
+        <p>Claude Guard is a downloadable software product. We do not operate user accounts on this site and we do not collect personal information through this site.</p>
+        <ul>
+          <li><b>Purchases:</b> checkout is handled by our merchant of record, Creem. Billing details, tax information and payment data are provided directly to Creem and are governed by Creem's privacy policy. We receive order metadata such as email address, product, amount and country so we can deliver the download link and handle refunds.</li>
+          <li><b>Email:</b> if you contact <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a>, we use your message and address only to answer you.</li>
+          <li><b>Analytics:</b> this page uses a cookieless, privacy-friendly analytics script that records page views and button clicks in aggregate. No cross-site tracking, no advertising identifiers, no cookies.</li>
+          <li><b>Software:</b> Claude Guard runs locally on your machine. It does not send your code, commands or ledger files anywhere. The software contains no telemetry.</li>
+          <li><b>Retention and rights:</b> order records are kept as required for tax and accounting. You may request access, correction or deletion of your email records by writing to <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a>.</li>
+        </ul>
+
+        <h3 id="terms">Terms of Service</h3>
+        <p>Effective date: December 20, 2026.</p>
+        <ul>
+          <li><b>Product:</b> Claude Guard Pro is a software package delivered as a ZIP download. Claude Guard Lite is distributed separately under the MIT License.</li>
+          <li><b>License:</b> Pro is licensed, not sold, under the Single-Seat Commercial License included in the download: one individual may use it on any number of machines for personal and commercial projects and may modify it for internal use; redistribution, resale, sublicensing or public publication of the source is not permitted. Lite is governed by the MIT License.</li>
+          <li><b>Acceptable use:</b> you may not use the product to attack systems you do not own or are not authorized to test, or remove license notices and resell the package.</li>
+          <li><b>No warranty:</b> the software is provided "as is", without warranty of any kind. The guard uses pattern matching and cannot guarantee that every destructive command is intercepted; see the Scope section on this page.</li>
+          <li><b>Limitation of liability:</b> to the maximum extent permitted by law, our total liability for any claim relating to the product is limited to the amount you paid for it.</li>
+          <li><b>Changes:</b> we may update these terms for future purchases; the version in effect at the time of your purchase governs your order.</li>
+        </ul>
+
+        <h3 id="refund">Refund Policy</h3>
+        <p>If Claude Guard Pro does not work for you, email <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a> within 14 days of purchase from the address you paid with, and we will refund the full amount. No reason required. Refunds are issued through Creem to the original payment method; processing time depends on your bank.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>Claude Guard &copy; 2026 - <a href="mailto:support@dshwake.ltd">support@dshwake.ltd</a></div>
+    <div><a href="#privacy">Privacy</a> &nbsp; <a href="#terms">Terms</a> &nbsp; <a href="#refund">Refunds</a> &nbsp; <a href="#scope">Scope</a></div>
+  </div>
+</footer>
+
+<script defer src="https://cloud.umami.is/script.js" data-website-id="714cbf64-ded5-4b5e-ad30-fa99cf0e7337"></script>
+</body>
+</html>
